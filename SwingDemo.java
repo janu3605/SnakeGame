@@ -33,7 +33,6 @@ public class SwingDemo {
 }
 
 class Mypanel extends JPanel {
-    int s = 0;
 
     public Mypanel() {
         setBorder(BorderFactory.createLineBorder(Color.black));
@@ -54,23 +53,18 @@ class Mypanel extends JPanel {
             x += 20;
             y += 20;
         }
+        int s = 0;
+
+        g.fillOval(getWidth() / 2, getHeight() / 2, 10, 10);
+        // s += 5;
+        // if (s > getWidth())
+        // s = 0;
+        // repaint();
+
         Font myFont = new Font("Courier New", Font.BOLD, 17);
         g.setFont(myFont);
         g.drawString("Score 0", 10, 15);
         setBackground(Color.LIGHT_GRAY);
     }
 
-    public void DynamicGraphics() {
-        Timer timer = new Timer(100, e -> repaint());
-        timer.start();
-    }
-
-    public void MovingCircle(Graphics g) {
-        super.paintComponent(g);
-        g.fillOval(s, 100, 10, 10);
-        s += 5;
-        if (s > getWidth())
-            s = 0;
-        repaint();
-    }
 }
