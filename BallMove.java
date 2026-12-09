@@ -17,14 +17,19 @@ public class BallMove extends JPanel {
    private void prepareGUI() {
       JFrame f = new JFrame("Ball Controller");
       f.setSize(400, 400);
-      f.setDefaultCloseOperation(f.EXIT_ON_CLOSE);
       f.addKeyListener(new CustomKeyListener());
       f.add(this);
+      f.setFocusable(true);
+      f.setLocationRelativeTo(null);
+      f.setDefaultCloseOperation(f.EXIT_ON_CLOSE);
       f.setVisible(true);
+
    }
 
    private void showballMove() {
       // b.move();
+
+      setBackground(Color.lightGray);
       repaint();
    }
 
@@ -34,7 +39,18 @@ public class BallMove extends JPanel {
       g2.setColor(Color.RED);
       int tempX = (int) b.getX();
       int tempY = (int) b.getY();
-      g2.fillRect(tempX, tempY, 5, 5);
+
+      int size = b.getSize();
+      int direction = b.getDirection();
+      if (direction == 0) {
+         for (int i = 0; i < size; i++) {
+            g2.fillOval(tempX + (i * 3), tempY, 7, 7);
+         }
+      } else if (direction == 1) {
+         for (int i = 0; i < size; i++) {
+            g2.fillOval(tempX, tempY + (i * 3), 7, 7);
+         }
+      }
    }
 
    class CustomKeyListener implements KeyListener {
@@ -43,18 +59,30 @@ public class BallMove extends JPanel {
       }
 
       public void keyPressed(KeyEvent e) {
+         System.out.println(getWidth());
+         System.out.println(getHeight());
          if (e.getKeyCode() == KeyEvent.VK_S) {
-            b.moveDown();
+            if (400 > b.getY()) {
+               b.moveDown();
+            }
             repaint();
          } else if (e.getKeyCode() == KeyEvent.VK_W) {
-            b.moveUp();
+            if (0 < b.getY()) {
+               b.moveUp();
+            }
             repaint();
          } else if (e.getKeyCode() == KeyEvent.VK_A) {
-            b.moveLeft();
+            if (0 < b.getX()) {
+               b.moveLeft();
+            }
             repaint();
          } else if (e.getKeyCode() == KeyEvent.VK_D) {
-            b.moveRight();
+            if (400 > b.getX()) {
+               b.moveRight();
+            }
             repaint();
+         } else if (e.getKeyCode() == KeyEvent.VK_SPACE) {
+            b.addSize();
          }
       }
 
